@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>1. Как Битрикс24</title>
+<link rel="stylesheet" href="common/base.css">
+<style>
+:root { --accent: #0068e0; --ink: #333b47; --soft: #6a7380; --line: #e3e7ec; --red: #d9251f; --dlg-r: 14px; }
+body { font: 14px/1.4 "Open Sans", "Segoe UI", system-ui, sans-serif; color: var(--ink); background: linear-gradient(160deg, #2f6fb8 0%, #5ba3d8 42%, #a9d3e6 100%) fixed; min-height: 100vh; }
+.top { height: 56px; display: flex; align-items: center; gap: 16px; padding: 0 18px; color: #fff; }
+.logo { width: 212px; font-size: 19px; font-weight: 700; flex: none; }
+.find { flex: 0 1 440px; position: relative; }
+.find .i { position: absolute; left: 12px; top: 9px; }
+.find input { width: 100%; height: 36px; border: 0; border-radius: 18px; padding: 0 14px 0 38px; background: rgba(255,255,255,.26); color: #fff; }
+.find input::placeholder { color: #fff; opacity: .92; } .find input:focus { background: #fff; color: var(--ink); }
+.clock { margin-left: auto; font-size: 20px; font-weight: 600; }
+.me { display: flex; align-items: center; gap: 9px; }
+.ava { width: 32px; height: 32px; border-radius: 50%; display: inline-grid; place-items: center; background: #dce9f9; color: #1f4f86; font-size: 12px; font-weight: 700; flex: none; }
+.wrap { display: flex; }
+.side { width: 218px; flex: none; padding: 6px 8px; color: #fff; }
+.side a, .side button { display: flex; gap: 11px; align-items: center; padding: 9px 12px; border-radius: 10px; width: 100%; }
+.side a:hover, .side button:hover { background: rgba(255,255,255,.14); } .side .on { background: rgba(255,255,255,.27); font-weight: 600; }
+.side span { flex: 1; } .cnt { background: var(--red); color: #fff; border-radius: 10px; font-size: 11px; font-weight: 700; padding: 1px 7px; }
+main { flex: 1; min-width: 0; padding: 4px 18px 18px 8px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: #fff; margin-bottom: 10px; }
+.head h1 { font-size: 25px; font-weight: 600; margin-right: 6px; }
+.btn, .add { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 9px; background: #fff; color: var(--ink); font-weight: 600; }
+.add { background: #0a5bd0; color: #fff; }
+.head select { height: 36px; border: 0; border-radius: 9px; padding: 0 10px; background: #fff; color: var(--ink); }
+.modes { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; background: rgba(255,255,255,.2); border-radius: 10px; padding: 6px 8px; margin-bottom: 10px; color: #fff; }
+.modes a { padding: 4px 12px; border-radius: 7px; } .modes a.on { background: #fff; color: var(--ink); font-weight: 600; }
+.modes p { margin-left: auto; padding-right: 6px; }
+.kanban { display: flex; overflow-x: auto; height: calc(100vh - 184px); min-height: 420px; padding-bottom: 6px; }
+.col { flex: 0 0 254px; padding: 0 5px; display: flex; flex-direction: column; border-right: 1px solid rgba(255,255,255,.25); }
+.col.over { background: rgba(255,255,255,.25); }
+.col h2 { position: relative; background: var(--c); color: #142233; font-size: 13.500px; font-weight: 600; min-height: 34px; display: flex; align-items: center; padding: 4px 20px 4px 12px; border-radius: 6px 0 0 6px; clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 50%, calc(100% - 11px) 100%, 0 100%); }
+.sum { text-align: center; color: #fff; font-size: 19px; font-weight: 600; padding: 9px 0 7px; text-shadow: 0 1px 2px rgba(20,60,100,.45); }
+.quick { background: rgba(255,255,255,.82); border-radius: 8px; text-align: center; padding: 7px; width: 100%; margin-bottom: 8px; font-size: 13px; color: #35506d; } .quick:hover { background: #fff; }
+.pile { overflow-y: auto; flex: 1; }
+.deal { background: #fff; border-radius: 10px; border-left: 4px solid var(--c); padding: 11px 12px; margin-bottom: 8px; font-size: 13px; }
+.deal:hover { box-shadow: 0 4px 14px rgba(20,60,110,.28); }
+.deal h3 a { color: #1f5fae; font-size: 14px; font-weight: 600; } .deal h3 a:hover { text-decoration: underline; }
+.deal .m { font-size: 16px; font-weight: 600; margin: 5px 0; } .deal dt { color: var(--soft); font-size: 12px; margin-top: 5px; }
+.deal footer { display: flex; align-items: center; gap: 7px; border-top: 1px solid var(--line); margin-top: 9px; padding-top: 8px; }
+.deal footer span:nth-child(2) { flex: 1; } .late { color: #c3201b; } .today { color: #9a5b00; }
+/* карточка выезжает поверх воронки */
+.shade { position: fixed; inset: 0; background: rgba(12,35,65,.55); z-index: 5; }
+.slider { position: fixed; inset: 0 0 0 76px; z-index: 6; background: #eef2f4; overflow-y: auto; padding: 18px 22px 30px; }
+.x { position: fixed; left: 28px; top: 16px; z-index: 7; background: var(--accent); color: #fff; width: 48px; height: 36px; border-radius: 18px 0 0 18px; display: grid; place-items: center; }
+.slider h1 { font-size: 23px; font-weight: 600; } .slider > header { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+.steps { display: flex; margin-bottom: 14px; gap: 2px; }
+.steps button { flex: 1 1 0; min-width: 0; min-height: 40px; padding: 4px 10px 4px 17px; background: #d9e0e6; color: #45505d; font-size: 12px; line-height: 1.2; overflow-wrap: normal; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%, 9px 50%); }
+.steps button:first-child { clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); padding-left: 10px; } .steps .was { background: var(--c); color: #142233; } .steps .cur { font-weight: 700; }
+.stepsel { display: none; }
+.two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; align-items: start; }
+.box { background: #fff; border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }
+.box h2 { font-size: 13px; font-weight: 700; padding-bottom: 9px; border-bottom: 1px solid var(--line); margin-bottom: 11px; color: #4c5866; }
+.box dt { color: var(--soft); font-size: 12.500px; } .box dd { margin-bottom: 11px; font-size: 14.500px; } .box dd select { height: 34px; width: 100%; border: 1px solid #c6cdd3; border-radius: 7px; background: #fff; }
+.person { display: flex; gap: 11px; margin-bottom: 12px; } .person a { color: #1f5fae; display: block; } .person p { color: var(--soft); font-size: 13px; }
+.line { position: relative; padding-left: 44px; }
+.line::before { content: ""; position: absolute; left: 15px; top: 12px; bottom: 12px; width: 2px; background: #cdd6dd; }
+.line > * { position: relative; }
+.dot { position: absolute; left: -44px; top: 10px; width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 2px solid #9cc9f2; color: #1c66b5; display: grid; place-items: center; } .dot.late { border-color: #f0a19e; } .dot.today { border-color: #ffc868; }
+.mark { display: table; margin: 14px auto; border-radius: 13px; padding: 4px 15px; background: #d9e8b4; color: #3f5210; font-size: 13px; font-weight: 600; } .mark.day { background: #c8e4f7; color: #1a4d77; }
+.ev { background: #fff; border-radius: 12px; padding: 12px 15px; margin-bottom: 10px; } .ev.todo { background: #fff9e4; }
+.ev h3 { font-weight: 600; } .ev .w { color: var(--soft); font-size: 12.500px; } .ev header { display: flex; flex-wrap: wrap; gap: 2px 10px; justify-content: space-between; }
+.tabs { display: flex; gap: 18px; border-bottom: 1px solid var(--line); margin: -4px 0 12px; } .tabs button { padding: 6px 0; color: var(--soft); } .tabs .on { color: var(--ink); font-weight: 600; box-shadow: 0 2px 0 var(--accent); }
+form input, form select, form textarea { border: 1px solid #c6cdd3; border-radius: 7px; padding: 8px 10px; background: #fff; }
+form .btn { background: var(--accent); color: #fff; } .comment, .newtask { display: grid; gap: 9px; justify-items: start; } .newtask { grid-template-columns: 1fr auto auto; } .newtask input[name=title] { grid-column: 1/-1; width: 100%; } .newtask .btn { grid-column: 1; }
+.chk { margin: 9px 0; display: grid; gap: 6px; } .additem input { width: 100%; padding: 6px 10px; } .todo label.main { display: flex; gap: 9px; font-weight: 600; }
+/* задачи таблицей */
+.grid { background: #fff; border-radius: 12px; padding: 4px 16px 12px; } .grid table { width: 100%; } .grid th { text-align: left; font-size: 12.500px; color: var(--soft); font-weight: 600; padding: 12px 8px; border-bottom: 1px solid var(--line); } .grid td { padding: 11px 8px; border-bottom: 1px solid #edf0f3; vertical-align: top; } .grid tr:hover td { background: #f5f9fd; }
+.grid td:first-child { width: 30px; } .grid .c { width: 27%; } .grid .c a { color: #1f5fae; } .pill { display: inline-block; border-radius: 12px; padding: 2px 11px; background: #e4eaef; } .pill.late { background: #ffdcda; color: #9f1712; } .pill.today { background: #ffe6b3; color: #6d4300; } .pill.ok { background: #dff0c0; } .who { display: flex; gap: 8px; align-items: center; }
+details summary { color: var(--soft); cursor: pointer; margin-top: 3px; } .grid .chk { max-width: 420px; }
+@media (max-width: 860px) {
+  body { padding-bottom: 62px; } .logo, .clock, .me span:last-child, .side .stub { display: none; } .top { padding: 0 12px; } .find { flex: 1; }
+  .side { position: fixed; inset: auto 0 0 0; width: auto; z-index: 4; display: flex; background: #245c9c; padding: 6px; } .side a { flex-direction: column; gap: 2px; font-size: 12px; padding: 5px; } .side span { flex: none; } .side .cnt { position: absolute; margin-left: 44px; }
+  main { padding: 4px 10px 14px; } .head h1 { width: 100%; } .head > select, .head > .btn, .head > .add { flex: 1 1 auto; justify-content: center; } .modes p { margin: 0; }
+  .kanban { height: auto; } .col { flex-basis: 82vw; } .pile { overflow: visible; }
+  .slider { inset: 0; padding: 12px 10px 80px; } .x { left: auto; right: 10px; top: 10px; width: 40px; height: 40px; border-radius: 50%; } .slider > header { padding-right: 52px; flex-direction: column; } .slider h1 { font-size: 19px; }
+  .steps { display: none; } .stepsel { display: block; margin-bottom: 12px; } .stepsel select { width: 100%; height: 42px; border: 0; border-left: 8px solid var(--c); border-radius: 9px; background: #fff; padding: 0 10px; font-weight: 600; } .two { grid-template-columns: minmax(0, 1fr); }
+  .grid thead { display: none; } .grid tr { display: grid; grid-template-columns: 30px 1fr; padding: 10px 0; border-bottom: 1px solid var(--line); } .grid td, .grid .c { border: 0; padding: 3px 0; width: auto; grid-column: 2; } .grid td:first-child { grid-column: 1; grid-row: 1; } .newtask { grid-template-columns: minmax(0,1fr); justify-items: stretch; }
+}
+</style></head><body>
+<script src="common/data.js"></script><script src="common/core.js"></script>
+<script>
+const C = CRM, { esc, D } = C;
+const COL = ['#39a8ef', '#2fc6f6', '#55d0e0', '#47e4c2', '#ffc34d', '#ffa066', '#b79cf5', '#8fa8ff', '#f78fb3', '#a5de37'];
+const ava = (n) => `<i class="ava" style="font-style:normal">${C.initials(n)}</i>`;
+const hot = () => C.allTasks().filter((t) => !t.done && t.due !== null && t.due <= 0).length;
+const act = (c) => { const n = C.next(c); return n ? `<span class="${C.cls(n)}">${C.due(n)}</span>` : '<span class="today">Нет дел</span>'; };
+function board() {
+  const all = C.clients();
+  return `<div class="head"><h1>Клиенты</h1><button class="add" data-new>Создать</button>${C.ui.mgr()}</div>
+  <nav class="modes" aria-label="Вид"><a class="on" href="#/board">Канбан</a><a href="#/tasks">Дела</a><p>Требуют внимания: <b class="cnt">${hot()}</b></p></nav>
+  <div class="kanban" data-keep="b">${D.stages.map((s, i) => { const l = all.filter((c) => c.stage === i); return `<section class="col" data-col="${i}" style="--c:${COL[i]}"><h2>${s} (${l.length})</h2><div class="sum">${C.money(C.sum(l))}</div>${i ? '' : '<button class="quick" data-new>+ Быстрое добавление</button>'}<div class="pile">${l.map((c) => `<article class="deal" draggable="true" data-card="${c.id}"><h3><a href="#/client/${c.id}">${esc(c.name)}</a></h3><p class="m">${C.money(c.amount)}</p><dl><dt>Тематика</dt><dd>${esc(c.topic || 'Не указана')}</dd><dt>Город</dt><dd>${esc(c.city || 'Не указан')}</dd></dl><footer>${ava(C.user(c.manager))}${act(c)}${C.open(c).length ? `<b class="cnt" title="Открытых дел">${C.open(c).length}</b>` : ''}</footer></article>`).join('')}</div></section>`; }).join('')}</div>`;
+}
+function todo(t) { return `<div class="ev todo"><i class="dot ${C.cls(t)}">${C.icon('clock')}</i><header><label class="main">${C.ui.tick(t)}<span>${esc(t.title)}</span></label><span class="${C.cls(t)}">${C.due(t)}</span></header>${C.ui.items(t)}${C.ui.addItem(t)}<p class="w">Ответственный: ${C.user(t.who)}</p></div>`; }
+function client(c) {
+  const f = (n, v) => `<dt>${n}</dt><dd>${esc(v || 'Не заполнено')}</dd>`; const tab = C.S.ui.tab || 'c'; const open = C.open(c); let d = null;
+  return `<a class="x" href="#/board" aria-label="Закрыть карточку">${C.icon('close')}</a><div class="slider" data-keep="s${c.id}" style="--c:${COL[c.stage]}">
+  <header><h1>${esc(c.name)}</h1><button class="add" data-ui="tab:t">+ Дело</button></header>
+  <div class="steps">${D.stages.map((s, i) => `<button data-setstage="${c.id}:${i}" class="${i <= c.stage ? 'was' : ''} ${i === c.stage ? 'cur' : ''}">${s}</button>`).join('')}</div><div class="stepsel">${C.ui.stage(c)}</div>
+  <div class="two"><div>
+    <section class="box"><h2>О клиенте</h2><dl>${f('Сумма', c.amount ? C.money(c.amount) : '')}${f('ИНН', c.inn)}${f('Город', c.city)}${f('Адрес', c.address)}${f('Сайт', c.site)}${f('Источник', c.source)}<dt>Ответственный</dt><dd>${C.ui.manager(c)}</dd></dl></section>
+    <section class="box"><h2>Контакты</h2>${c.contacts.map((k) => `<div class="person">${ava(k.name)}<div><b>${esc(k.name)}</b><p>${esc(k.role)}</p>${C.ui.phone(k)}${C.ui.mail(k)}</div></div>`).join('') || 'Контактов пока нет'}</section>
+    <section class="box"><h2>Что ищем</h2><dl>${f('Тематика', c.topic)}${f('Регионы', c.regions)}${f('Пожелания', c.wishes)}</dl></section></div>
+  <div class="line"><div class="box"><i class="dot">${C.icon('plus')}</i><div class="tabs"><button data-ui="tab:c" class="${tab === 'c' ? 'on' : ''}">Комментарий</button><button data-ui="tab:t" class="${tab === 't' ? 'on' : ''}">Дело</button></div>${tab === 'c' ? C.ui.comment(c, 'Оставьте комментарий') : C.ui.newTask(c, 'Запланировать')}</div>
+    <span class="mark">Что нужно сделать</span>${open.map(todo).join('') || '<div class="ev todo">Дел нет. Запланируйте следующее, чтобы не потерять клиента.</div>'}
+    ${c.events.map((e) => { const g = e.ago === 0 ? 'Сегодня' : e.ago === 1 ? 'Вчера' : C.dm(-e.ago); const m = g === d ? '' : `<span class="mark day">${g}</span>`; d = g; return `${m}<div class="ev"><i class="dot">${C.icon(C.eventIcon[e.kind])}</i><header><h3>${C.eventName[e.kind]}</h3><span class="w">${e.time}</span></header><p>${esc(e.text)}</p><p class="w">${esc(C.author(e))}</p></div>`; }).join('')}</div></div></div>`;
+}
+function tasks() {
+  const l = C.tasks();
+  return `<div class="head"><h1>Задачи</h1>${C.ui.who()}${C.ui.doneBtn()}</div><div class="grid"><table><thead><tr><th></th><th>Название</th><th>Крайний срок</th><th>Исполнитель</th><th>Клиент</th></tr></thead><tbody>${l.map((t) => `<tr><td>${C.ui.tick(t)}</td><td><b>${esc(t.title)}</b>${t.items.length ? `<details data-t="${t.id}" ${C.S.ui['o' + t.id] ? 'open' : ''}><summary>Чек-лист: ${C.doneOf(t)} из ${t.items.length}</summary>${C.ui.items(t)}</details>` : ''}</td><td><span class="pill ${C.cls(t)}">${C.due(t)}</span></td><td><span class="who">${ava(C.user(t.who))}${C.user(t.who)}</span></td><td class="c"><a href="#/client/${t.client}">${esc(C.client(t.client).name)}</a></td></tr>`).join('')}</tbody></table>${l.length ? '' : '<p style="padding:20px 8px">Задач нет. Новая задача ставится в карточке клиента.</p>'}</div>`;
+}
+document.addEventListener('toggle', (e) => { if (e.target.dataset.t) C.S.ui['o' + e.target.dataset.t] = e.target.open; }, true);
+C.mount({ screens: { board, client: (c) => board() + '<div class="shade"></div>' + client(c), tasks },
+  shell: (r, html) => `<header class="top"><b class="logo">Тендер CRM</b><label class="find">${C.icon('search')}${C.ui.search('Искать клиента, ИНН, город')}</label><span class="clock">${new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}</span><span class="me">${ava(C.user(D.me))}<span>${C.user(D.me)}</span></span></header>
+  <div class="wrap"><nav class="side" aria-label="Разделы"><button class="stub" data-stub>${C.icon('chat')}<span>Мессенджер</span></button><button class="stub" data-stub>${C.icon('feed')}<span>Лента</span></button>${C.nav(r, [['board', 'CRM', 'board']])}${C.nav(r, [['tasks', 'Задачи', 'tasks']]).replace('</a>', `<b class="cnt">${hot()}</b></a>`)}<button class="stub" data-stub>${C.icon('cal')}<span>Календарь</span></button><button class="stub" data-stub>${C.icon('disk')}<span>Диск</span></button><button class="stub" data-stub>${C.icon('chart')}<span>Отчёты</span></button></nav><main>${html}</main></div>` });
+</script></body></html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>3. Как Trello</title>
+<link rel="stylesheet" href="common/base.css">
+<style>
+:root { --accent: #0c62d6; --ink: #1c2b45; --soft: #56637a; --list: #eef0f4; --dlg-r: 10px; }
+body { font: 14px/1.42 "Segoe UI", Roboto, "Helvetica Neue", sans-serif; color: var(--ink); background: #0f6e84; }
+#app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+.top { background: #0a5566; color: #fff; display: flex; align-items: center; gap: 6px; padding: 8px 14px; } .top b { font-size: 17px; margin-right: 12px; }
+.top nav { display: flex; gap: 4px; } .top nav a { padding: 7px 13px; border-radius: 5px; font-weight: 600; } .top nav a:hover { background: rgba(255,255,255,.13); } .top nav .on, .top nav .on:hover { background: #fff; color: #0a5566; }
+.top input { margin-left: auto; width: 250px; border: 1px solid #8fbcc7; border-radius: 5px; padding: 7px 11px; background: #0d6275; color: #fff; } .top input::placeholder { color: #dcebef; } .top button { background: #cfeaf0; color: #0a3e4a; font-weight: 600; border-radius: 5px; padding: 8px 15px; }
+main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.sub { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 11px 16px; color: #fff; } .sub h1 { font-size: 18px; font-weight: 700; margin-right: auto; } .sub select, .sub .btn { border: 0; background: #0a5566; color: #fff; border-radius: 5px; padding: 8px 12px; }
+.lists { flex: 1; min-height: 0; display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; padding: 2px 16px 14px; }
+.list { flex: 0 0 272px; background: var(--list); border-radius: 12px; padding: 8px; max-height: 100%; display: flex; flex-direction: column; } .list.over { box-shadow: 0 0 0 3px #9fe0ee; }
+.list h2 { font-weight: 700; padding: 5px 9px 9px; display: flex; justify-content: space-between; gap: 8px; } .list h2 span { font-weight: 400; color: var(--soft); }
+.cards { overflow-y: auto; display: grid; gap: 8px; padding: 1px 1px 3px; } .card { background: #fff; border-radius: 8px; padding: 9px 12px; box-shadow: 0 1px 1px #1c2b4540, 0 0 1px #1c2b4550; } .card:hover { box-shadow: 0 0 0 2px var(--accent); }
+.labels { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; } .labels span { border-radius: 4px; padding: 1px 9px; font-size: 12px; font-weight: 600; } .l1 { background: #bfe8cc; } .l2 { background: #c9defd; } .l3 { background: #fbe0a0; }
+.badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; margin-top: 8px; color: var(--soft); font-size: 12.5px; } .badges > span { display: inline-flex; gap: 4px; align-items: center; } .badges .late { background: #c4352a; color: #fff; padding: 1px 7px; border-radius: 4px; } .badges .today { background: #f8d76b; color: #3d2c00; padding: 1px 7px; border-radius: 4px; }
+.ava { margin-left: auto; width: 28px; height: 28px; border-radius: 50%; background: var(--u); color: #fff; display: inline-grid !important; place-items: center; font-size: 11px; font-weight: 700; flex: none; }
+.addcard { padding: 8px 9px 5px; color: var(--soft); border-radius: 7px; } .addcard:hover { background: #dfe2e8; }
+/* карточка-окно поверх доски */
+.back { position: fixed; inset: 0; background: rgba(5,30,40,.66); overflow-y: auto; padding: 40px 16px; z-index: 5; } .shut { position: absolute; inset: 0; }
+.modal { position: relative; width: min(1000px, 100%); margin: 0 auto; background: #f6f7f9; border-radius: 14px; overflow: hidden; }
+.cover { height: 60px; background: #f0b429; } .modal .cl { position: absolute; right: 14px; top: 12px; width: 36px; height: 36px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+.in { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } .lft { padding: 20px 26px 26px; } .rgt { padding: 20px 22px 26px; background: #e9ecf1; } .in h1 { font-size: 22px; line-height: 1.25; } .in h2 { font-weight: 700; font-size: 15px; margin: 22px 0 9px; display: flex; gap: 9px; align-items: center; } .rgt h2 { margin-top: 0; }
+.sel { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; } .sel label { font-size: 12.5px; color: var(--soft); display: grid; gap: 3px; } .sel select { background: #e2e6ec; border: 0; border-radius: 5px; padding: 8px 10px; font-weight: 600; color: var(--ink); }
+.desc p { margin-bottom: 7px; } .desc b { font-weight: 600; } .ct { background: #fff; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; } .ct a { color: #0c56bb; margin-right: 14px; display: inline-block; }
+.job { margin-bottom: 16px; } .job > label { display: flex; gap: 10px; font-weight: 600; } .job > p { margin: 2px 0 0 27px; color: var(--soft); } .job > p.late { color: #b02a20; } .pr { height: 8px; background: #dce0e7; border-radius: 4px; margin: 8px 0; overflow: hidden; } .pr i { display: block; height: 100%; background: #2b8a57; } .chk { display: grid; gap: 7px; }
+.in input:not([type=checkbox]), .in textarea, .newtask select { border: 1px solid #b2bbc9; border-radius: 6px; padding: 8px 10px; background: #fff; } .additem input { width: 100%; margin-top: 8px; } .in .btn { background: var(--accent); color: #fff; font-weight: 600; border-radius: 5px; padding: 9px 15px; margin-top: 8px; } .newtask { display: flex; flex-wrap: wrap; gap: 8px; } .newtask input[name=title] { flex: 1 1 100%; } .newtask .btn { margin: 0; }
+.act { margin-top: 16px; display: grid; gap: 13px; } .act li { display: flex; gap: 10px; } .act .ava { margin: 0; } .act div { min-width: 0; } .act small { color: var(--soft); font-size: 12.5px; } .act .say { background: #fff; border-radius: 8px; padding: 7px 11px; margin: 3px 0; }
+.list.t .card label.m { display: flex; gap: 9px; font-weight: 600; } .list.t .card a { color: #0c56bb; display: block; margin-top: 4px; font-size: 13px; } .list.t .chk { margin-top: 9px; font-size: 13px; }
+@media (max-width: 760px) {
+  .top { flex-wrap: wrap; } .top b { display: none; } .top nav { flex: 1; } .top input { order: 3; width: 100%; margin: 0; } .list { flex-basis: 82vw; } .lists { padding: 2px 10px 12px; } .sub { padding: 9px 10px; } .sub h1 { width: 100%; } .sub select { flex: 1; }
+  .back { padding: 0; } .modal { border-radius: 0; min-height: 100%; } .in { grid-template-columns: minmax(0, 1fr); } .lft, .rgt { padding: 16px; } .newtask > * { flex: 1 1 100%; }
+}
+</style></head><body>
+<script src="common/data.js"></script><script src="common/core.js"></script>
+<script>
+const C = CRM, { esc, D } = C; const UC = { 1: '#7a4fc0', 2: '#1b6fb5', 3: '#b8436b', 4: '#3c7a35' };
+const ava = (id) => `<span class="ava" style="--u:${UC[id] || '#5c6675'}" title="${C.user(id)}">${C.initials(C.user(id))}</span>`;
+const size = (c) => (c.amount >= 5e7 ? ['l1', 'Крупный'] : c.amount >= 1e7 ? ['l2', 'Средний'] : ['l3', 'Небольшой']);
+const badges = (c) => { const n = C.next(c), all = C.open(c).flatMap((t) => t.items); return `${n ? `<span class="${C.cls(n)}">${C.icon('clock')}${C.due(n)}</span>` : ''}${all.length ? `<span>${C.icon('check')}${all.filter((i) => i.done).length}/${all.length}</span>` : ''}`; };
+function board() {
+  const all = C.clients();
+  return `<div class="sub"><h1>Клиенты отдела</h1>${C.ui.mgr()}</div><div class="lists" data-keep="b">${D.stages.map((s, i) => { const l = all.filter((c) => c.stage === i); return `<section class="list" data-col="${i}"><h2>${s}<span>${l.length}</span></h2><div class="cards">${l.map((c) => `<article class="card" draggable="true" data-card="${c.id}"><div class="labels"><span class="${size(c)[0]}">${size(c)[1]}</span></div><h3><a href="#/client/${c.id}">${esc(c.name)}</a></h3><div class="badges">${badges(c)}${ava(c.manager)}</div></article>`).join('')}</div>${i ? '' : '<button class="addcard" data-new>+ Добавить карточку</button>'}</section>`; }).join('')}</div>`;
+}
+function client(c) {
+  const p = (n, v) => (v ? `<p><b>${n}:</b> ${esc(v)}</p>` : '');
+  return `<div class="back" data-keep="m${c.id}"><a class="shut" href="#/board" aria-label="Закрыть карточку" tabindex="-1"></a><div class="modal"><div class="cover"></div><a class="cl" href="#/board" aria-label="Закрыть">${C.icon('close')}</a><div class="in"><div class="lft"><h1>${esc(c.name)}</h1>
+  <div class="sel"><label>Список${C.ui.stage(c)}</label><label>Менеджер${C.ui.manager(c)}</label></div>
+  <h2>${C.icon('list')}Описание</h2><div class="desc">${p('Тематика', c.topic)}${p('Регионы', c.regions)}${p('Сумма', c.amount ? C.money(c.amount) : '')}${p('Пожелания', c.wishes)}${p('Город', c.city)}${p('Адрес', c.address)}${p('ИНН', c.inn)}${p('Сайт', c.site)}${p('Откуда', c.source)}</div>
+  <h2>${C.icon('user')}Контакты</h2>${c.contacts.map((k) => `<div class="ct"><b>${esc(k.name)}</b><p>${esc(k.role)}</p>${C.ui.phone(k)}${C.ui.mail(k)}</div>`).join('') || '<p>Контактов пока нет.</p>'}
+  <h2>${C.icon('tasks')}Задачи</h2>${C.open(c).map((t) => `<div class="job"><label>${C.ui.tick(t)}<span>${esc(t.title)}</span></label><p class="${C.cls(t)}">${C.due(t)}, ${C.user(t.who)}</p>${t.items.length ? `<div class="pr"><i style="width:${C.doneOf(t) / t.items.length * 100}%"></i></div>` : ''}${C.ui.items(t)}${C.ui.addItem(t)}</div>`).join('')}${C.ui.newTask(c, 'Добавить задачу')}</div>
+  <div class="rgt"><h2>${C.icon('chat')}Комментарии и события</h2>${C.ui.comment(c, 'Напишите комментарий', 'Сохранить')}<ul class="act">${c.events.map((e) => `<li>${typeof e.who === 'number' ? ava(e.who) : `<span class="ava" style="--u:#5c6675">${C.initials(e.who)}</span>`}<div><b>${esc(C.author(e))}</b> <small>${C.when(e)}</small>${['in', 'out', 'comment', 'call'].includes(e.kind) ? `<p class="say">${esc(e.text)}</p>` : `<p>${esc(e.text)}</p>`}</div></li>`).join('')}</ul></div></div></div></div>`;
+}
+function tasks() {
+  const l = C.tasks(); const people = D.users.filter((u) => !C.S.who || String(u.id) === C.S.who);
+  return `<div class="sub"><h1>Задачи по сотрудникам</h1>${C.ui.who()}${C.ui.doneBtn()}</div><div class="lists" data-keep="t">${people.map((u) => { const own = l.filter((t) => t.who === u.id); return `<section class="list t"><h2>${u.name}<span>${own.length}</span></h2><div class="cards">${own.map((t) => `<article class="card"><label class="m">${C.ui.tick(t)}<span>${esc(t.title)}</span></label><a href="#/client/${t.client}">${esc(C.client(t.client).name)}</a>${C.ui.items(t)}<div class="badges"><span class="${C.cls(t)}">${C.icon('clock')}${C.due(t)}</span></div></article>`).join('') || '<p style="padding:4px 9px">Задач нет</p>'}</div></section>`; }).join('')}</div>`;
+}
+C.mount({ screens: { board, client: (c) => board() + client(c), tasks },
+  shell: (r, html) => `<header class="top"><b>Тендер CRM</b><nav aria-label="Разделы">${C.nav(r, [['board', 'Доска'], ['tasks', 'Задачи']])}</nav>${C.ui.search('Поиск')}<button data-new>Создать</button></header><main>${html}</main>` });
+</script></body></html>

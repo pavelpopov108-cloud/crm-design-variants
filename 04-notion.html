@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>4. Как Notion</title>
+<link rel="stylesheet" href="common/base.css">
+<style>
+:root { --accent: #2a78c2; --ink: #34332f; --soft: #716f69; --line: #ebeae8; --dlg-r: 6px; }
+body { font: 16px/1.55 ui-sans-serif, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #fff; }
+.app { display: flex; min-height: 100vh; }
+.side { width: 250px; flex: none; background: #f8f8f7; padding: 16px 8px; font-size: 14px; color: #5b5954; position: sticky; top: 0; height: 100vh; overflow-y: auto; } .side b { display: block; padding: 2px 10px 12px; color: var(--ink); }
+.side a, .side button { display: flex; gap: 9px; padding: 5px 10px; border-radius: 5px; width: 100%; line-height: 1.35; } .side a:hover, .side button:hover, .side .on { background: #ecebe9; color: var(--ink); } .side .on { font-weight: 600; } .side h2 { font-weight: 600; font-size: 12.5px; padding: 22px 10px 5px; color: var(--soft); }
+main { flex: 1; min-width: 0; padding: 74px 48px 120px; } .page { max-width: 860px; margin: 0 auto; }
+h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 40px; line-height: 1.2; letter-spacing: -.01em; margin-bottom: 10px; } .lead { color: var(--soft); margin-bottom: 28px; max-width: 60ch; }
+.tools { display: flex; flex-wrap: wrap; gap: 4px 14px; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 14px; font-size: 14px; } .tools input { flex: 1 1 240px; border: 0; padding: 5px 0; background: none; } .tools select { border: 0; background: none; padding: 5px 0; color: var(--soft); } .btn { font-size: 14px; background: var(--accent); color: #fff; border-radius: 5px; padding: 6px 14px; } .tools .btn { background: #f0efed; color: var(--ink); }
+/* этапы: сворачиваемые разделы документа */
+.stage { padding: 4px 0; } .stage.over { background: #edf4fb; } .stage > button { display: flex; gap: 10px; align-items: center; padding: 5px 4px; border-radius: 5px; } .stage > button:hover { background: #f3f2f1; } .tri { width: 0; height: 0; border: 6px solid transparent; border-left: 8px solid #7b7972; margin-right: -4px; } .open .tri { transform: rotate(90deg); margin: 4px 2px 0 -2px; }
+.tag { border-radius: 4px; padding: 1px 9px; background: var(--c); font-size: 15px; } .stage > button em { font-style: normal; color: var(--soft); font-size: 14px; }
+.rows { margin: 4px 0 14px 26px; } .row { display: grid; grid-template-columns: minmax(0, 1fr) 150px 150px; gap: 18px; padding: 9px 6px; border-bottom: 1px solid var(--line); } .row:hover { background: #fafaf9; } .row a { font-weight: 600; } .row a:hover { text-decoration: underline; } .row p, .row span { color: var(--soft); font-size: 14px; } .row .late { color: #b8382d; } .row .today { color: #94600c; }
+.addr { color: var(--soft); font-size: 14px; padding: 7px 6px; }
+/* карточка-документ */
+.crumb { font-size: 14px; color: var(--soft); margin-bottom: 26px; } .crumb a:hover { text-decoration: underline; } .doc { max-width: 720px; } .doc h1 { font-size: 34px; margin-bottom: 24px; }
+.props { display: grid; gap: 3px; font-size: 15px; padding-bottom: 22px; border-bottom: 1px solid var(--line); } .props div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 12px; padding: 3px 0; } .props dt { color: var(--soft); } .props select { border: 0; background: var(--c, #f0efed); border-radius: 4px; padding: 2px 6px; }
+.doc h2 { font-family: Georgia, "Times New Roman", serif; font-size: 24px; margin: 38px 0 10px; } .doc .person { padding: 6px 0 10px; } .person p { color: var(--soft); font-size: 15px; } .person a { color: #23659f; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #b9d1e6; margin-right: 18px; display: inline-block; }
+.todo { padding: 8px 0; } .todo > label { display: flex; gap: 11px; } .todo input[type=checkbox], .tab input[type=checkbox] { margin-top: 4px; } .todo .d { font-size: 14px; color: var(--soft); margin-left: 28px; } .todo .d.late { color: #b8382d; } .todo .d.today { color: #94600c; } .todo .chk { margin: 5px 0 0 28px; display: grid; gap: 4px; } .additem { margin-left: 53px; } .additem input { border: 0; width: 100%; padding: 4px 0; } .additem input::placeholder { color: #75736d; }
+.newtask, .comment { background: #f8f8f7; border-radius: 6px; padding: 12px; margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; } .newtask input, .newtask select, .comment textarea { border: 1px solid #dddcd9; border-radius: 5px; background: #fff; padding: 6px 10px; font-size: 15px; } .newtask input[name=title] { flex: 1 1 100%; }
+.log { margin-top: 18px; } .log li { padding: 0 0 18px 0; } .log small { font-size: 14px; color: var(--soft); } .log .q { border-left: 3px solid #34332f; padding-left: 15px; }
+/* задачи: база данных документа */
+.tab { width: 100%; font-size: 15px; } .tab th { text-align: left; font-weight: 400; color: var(--soft); font-size: 14px; padding: 7px 8px; border-bottom: 1px solid var(--line); } .tab td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; } .tab td:first-child label { display: flex; gap: 10px; } .tab td:nth-child(2) { width: 32%; } .tab .chk { margin: 6px 0 0 27px; font-size: 14px; color: #57554f; } .dt { background: #efeeec; border-radius: 4px; padding: 1px 8px; display: inline-block; } .dt.late { background: #fbdfdc; color: #8c251b; } .dt.today { background: #fbeac6; color: #6e4707; }
+@media (max-width: 1100px) { main { padding: 48px 28px 100px; } }
+@media (max-width: 760px) {
+  .app { flex-direction: column; } .side { width: auto; height: auto; padding: 8px; display: flex; gap: 4px; z-index: 3; border-bottom: 1px solid var(--line); } .side b, .side .pages, .side button { display: none; } .side a { width: auto; padding: 8px 12px; } main { padding: 26px 16px 70px; } h1 { font-size: 31px; } .doc h1 { font-size: 25px; }
+  .rows { margin-left: 4px; } .row { grid-template-columns: minmax(0, 1fr); gap: 1px; } .props div { grid-template-columns: 104px minmax(0, 1fr); } .tab thead { display: none; } .tab tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); } .tab td, .tab td:nth-child(2) { display: block; width: auto; border: 0; padding: 2px 0 2px 27px; } .tab td:first-child { padding-left: 0; } .newtask > * { flex: 1 1 100%; } .btn { padding: 9px 14px; }
+}
+</style></head><body>
+<script src="common/data.js"></script><script src="common/core.js"></script>
+<script>
+const C = CRM, { esc, D } = C;
+const COL = ['#e6e5e2', '#eadfd8', '#f7dec9', '#f9e9bb', '#d9ead9', '#cfe5ef', '#dcdff3', '#e8dcf0', '#f3dbe6', '#cfe8cf'];
+function board() {
+  const all = C.clients();
+  return `<div class="page"><h1>Воронка клиентов</h1><p class="lead">Клиенты тендерного отдела по этапам. Нажмите на этап, чтобы свернуть его.</p><div class="tools">${C.ui.search('Найти клиента')}${C.ui.mgr()}<button class="btn" data-new>Новый клиент</button></div>
+  ${D.stages.map((s, i) => { const l = all.filter((c) => c.stage === i); const open = C.S.ui['s' + i] !== '0'; return `<section class="stage ${open ? 'open' : ''}" data-col="${i}" style="--c:${COL[i]}"><button data-ui="s${i}:${open ? 0 : 1}" aria-expanded="${open}"><i class="tri"></i><span class="tag">${s}</span><em>${l.length}</em></button>${open ? `<div class="rows">${l.map((c) => { const n = C.next(c); return `<div class="row" draggable="true" data-card="${c.id}"><div><a href="#/client/${c.id}">${esc(c.name)}</a><p>${esc(c.topic)}</p></div><span>${C.user(c.manager)}</span><span class="${n ? C.cls(n) : ''}">${n ? C.due(n) : 'нет задач'}</span></div>`; }).join('')}${i ? '' : '<button class="addr" data-new>+ Добавить клиента</button>'}</div>` : ''}</section>`; }).join('')}</div>`;
+}
+function client(c) {
+  const p = (n, v) => (v ? `<div><dt>${n}</dt><dd>${esc(v)}</dd></div>` : '');
+  return `<article class="page doc" style="--c:${COL[c.stage]}"><p class="crumb"><a href="#/board">Воронка клиентов</a> / ${D.stages[c.stage]}</p><h1>${esc(c.name)}</h1>
+  <dl class="props"><div><dt>Этап</dt><dd>${C.ui.stage(c)}</dd></div><div style="--c:#f0efed"><dt>Менеджер</dt><dd>${C.ui.manager(c)}</dd></div>${p('Сумма', c.amount ? C.money(c.amount) : '')}${p('Тематика', c.topic)}${p('Регионы', c.regions)}${p('Пожелания', c.wishes)}${p('ИНН', c.inn)}${p('Город', c.city)}${p('Адрес', c.address)}${p('Сайт', c.site)}${p('Откуда', c.source)}</dl>
+  <h2>Контакты</h2>${c.contacts.map((k) => `<div class="person"><b>${esc(k.name)}</b><p>${esc(k.role)}</p>${C.ui.phone(k)}${C.ui.mail(k)}</div>`).join('') || '<p>Пока никого.</p>'}
+  <h2>Что сделать</h2>${C.open(c).map((t) => `<div class="todo"><label>${C.ui.tick(t)}<span>${esc(t.title)}</span></label><p class="d ${C.cls(t)}">${C.due(t)}, ${C.user(t.who)}</p>${C.ui.items(t)}${C.ui.addItem(t)}</div>`).join('')}${C.ui.newTask(c, 'Добавить задачу')}
+  <h2>История</h2>${C.ui.comment(c, 'Что обсудили?')}<ul class="log">${c.events.map((e) => `<li><small>${C.when(e)}, ${esc(C.author(e))}</small><p class="${['in', 'out', 'comment', 'call'].includes(e.kind) ? 'q' : ''}">${esc(e.text)}</p></li>`).join('')}</ul></article>`;
+}
+const tasks = () => `<div class="page"><h1>Задачи</h1><p class="lead">Сначала то, что горит. Отметьте галочкой, и задача уйдёт в выполненные.</p><div class="tools">${C.ui.search('Найти задачу')}${C.ui.who()}${C.ui.doneBtn()}</div><table class="tab"><thead><tr><th>Задача</th><th>Клиент</th><th>Срок</th><th>Кто</th></tr></thead><tbody>${C.tasks().map((t) => `<tr><td><label>${C.ui.tick(t)}<span>${esc(t.title)}</span></label>${C.ui.items(t)}</td><td><a href="#/client/${t.client}">${esc(C.client(t.client).name)}</a></td><td><span class="dt ${C.cls(t)}">${C.due(t)}</span></td><td>${C.user(t.who)}</td></tr>`).join('')}</tbody></table></div>`;
+C.mount({ screens: { board, client, tasks },
+  shell: (r, html) => `<div class="app"><nav class="side" data-keep="side" aria-label="Разделы"><b>Тендерный отдел</b>${C.nav(r, [['board', 'Воронка', 'board'], ['tasks', 'Задачи', 'tasks']])}<button data-new>${C.icon('plus')}<span>Новый клиент</span></button><div class="pages"><h2>Мои клиенты</h2>${D.clients.filter((c) => c.manager === D.me).map((c) => `<a href="#/client/${c.id}" ${r.page === 'client' && r.id === c.id ? 'class="on"' : ''}>${C.icon('note')}<span>${esc(c.name)}</span></a>`).join('')}</div></nav><main>${html}</main></div>` });
+</script></body></html>

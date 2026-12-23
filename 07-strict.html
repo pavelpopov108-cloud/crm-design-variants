@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>7. Строгий деловой</title>
+<link rel="stylesheet" href="common/base.css">
+<style>
+:root { --accent: #0b3c8c; --ink: #000; --soft: #3a3f47; --line: #8b929c; --late: #a80000; --dlg-r: 0px; }
+body { font: 18px/1.45 Arial, "Helvetica Neue", Helvetica, sans-serif; color: var(--ink); background: #fff; }
+.w { max-width: 1320px; margin: 0 auto; padding: 0 28px; }
+.top { border-bottom: 4px solid var(--accent); } .top .w { display: flex; align-items: flex-end; gap: 40px; flex-wrap: wrap; } .top b { font-size: 22px; padding: 20px 0; } .top nav { display: flex; gap: 4px; } .top nav a { padding: 15px 24px 13px; font-weight: 700; font-size: 19px; } .top nav a:hover { text-decoration: underline; } .top nav .on { background: var(--accent); color: #fff; } .top p { margin-left: auto; padding: 20px 0; color: var(--soft); }
+main { padding: 34px 0 80px; } h1 { font-size: 34px; line-height: 1.2; margin-bottom: 22px; }
+input:not([type=checkbox]), select, textarea { border: 2px solid #4a515c; border-radius: 0; padding: 11px 13px; background: #fff; } input[type=checkbox] { width: 24px; height: 24px; } .btn, .new { background: var(--accent); color: #fff; font-weight: 700; padding: 13px 24px; } .btn:hover, .new:hover { background: #062a66; } :focus-visible { outline: 4px solid #ffb300; outline-offset: 0; }
+.find { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 30px; } .find input { flex: 1 1 340px; }
+main a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; } main a:hover { text-decoration-thickness: 3px; }
+/* этапы слева, реестр справа */
+.reg { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 44px; align-items: start; } .steps { border-top: 2px solid #000; } .steps button { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; width: 100%; padding: 12px 12px; border-bottom: 1px solid var(--line); } .steps button:hover { background: #eef2f8; } .steps .on { background: var(--accent) !important; color: #fff; } .steps b { font-size: 20px; } .stsel { display: none; }
+.rec { border-top: 2px solid #000; padding: 18px 0 20px; display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 6px 30px; } .rec h2 { font-size: 21px; line-height: 1.35; } .rec dl { grid-column: 1; } .rec dl div { display: flex; gap: 10px; } .rec dt { color: var(--soft); flex: 0 0 104px; } .rec .st { grid-column: 2; grid-row: 1 / span 2; } .rec .st b { display: block; } .late { color: var(--late); font-weight: 700; } .today { font-weight: 700; }
+/* карточка: одна колонка с оглавлением */
+.doc { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 50px; align-items: start; } .toc { position: sticky; top: 20px; border-left: 4px solid var(--accent); } .toc button { display: block; padding: 10px 18px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; } .crumb { margin-bottom: 14px; } .doc section { margin-bottom: 46px; } .doc h2 { font-size: 26px; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 6px; }
+.now { background: #eef2f8; padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 14px 26px; margin-bottom: 34px; } .now label { display: grid; gap: 5px; font-weight: 700; } .now select { font-weight: 400; }
+.kv div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; padding: 11px 0; border-bottom: 1px solid var(--line); } .kv dt { color: var(--soft); } .per { padding: 14px 0; border-bottom: 1px solid var(--line); } .per a { margin-right: 24px; display: inline-block; }
+.job { padding: 18px 0; border-bottom: 1px solid var(--line); } .job > label { display: flex; gap: 14px; font-weight: 700; font-size: 19px; } .job > p { margin: 4px 0 0 38px; } .chk { margin: 12px 0 0 38px; display: grid; gap: 10px; } .chk label { gap: 14px; } .additem { margin: 12px 0 0 38px; } .additem input { width: 100%; max-width: 440px; } .newtask, .comment { display: flex; flex-wrap: wrap; gap: 14px; padding: 20px 0; } .newtask input[name=title] { flex: 1 1 100%; }
+.log li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--line); } .log span { color: var(--soft); }
+.tb { width: 100%; } .tb th { text-align: left; background: #e3e8f0; border: 1px solid var(--line); padding: 12px 14px; } .tb td { border: 1px solid var(--line); padding: 14px; vertical-align: top; } .tb td:first-child { width: 54px; } .tb .chk { margin-left: 0; font-size: 16px; } .tb .c { width: 27%; } .tb .d { width: 150px; }
+@media (max-width: 960px) {
+  .w { padding: 0 16px; } .top .w { gap: 0; } .top b, .top p { display: none; } .top nav { width: 100%; } .top nav a { flex: 1; text-align: center; padding: 15px 6px; } main { padding: 22px 0 50px; } h1 { font-size: 26px; } .reg, .doc { grid-template-columns: minmax(0, 1fr); gap: 20px; } .steps, .toc { display: none; } .stsel { display: grid; gap: 5px; font-weight: 700; } .stsel select { width: 100%; }
+  .rec { grid-template-columns: minmax(0, 1fr); } .rec .st { grid-column: 1; grid-row: auto; } .kv div, .log li { grid-template-columns: minmax(0, 1fr); gap: 2px; } .find > * { flex: 1 1 100%; } .now label, .now select { width: 100%; } .newtask > * { flex: 1 1 100%; } .job > p, .chk, .additem { margin-left: 0; }
+  .tb thead { display: none; } .tb tr { display: grid; grid-template-columns: 40px minmax(0, 1fr); border-top: 2px solid #000; padding: 14px 0; } .tb td { border: 0; padding: 2px 0; grid-column: 2; width: auto !important; } .tb td:first-child { grid-column: 1; grid-row: 1; }
+}
+</style></head><body>
+<script src="common/data.js"></script><script src="common/core.js"></script>
+<script>
+const C = CRM, { esc, D } = C;
+function board() {
+  const all = C.clients(), f = C.S.ui.f ?? ''; const l = all.filter((c) => f === '' || c.stage === Number(f)).sort((a, b) => a.stage - b.stage); const n = (i) => all.filter((c) => c.stage === i).length;
+  return `<h1>Воронка клиентов</h1><div class="find">${C.ui.search('Название, ИНН или город')}${C.ui.mgr()}<button class="new" data-new>Добавить клиента</button></div>
+  <div class="reg"><div><div class="steps"><button data-ui="f:" class="${f === '' ? 'on' : ''}"><span></span><span>Все этапы</span><b>${all.length}</b></button>${D.stages.map((s, i) => `<button data-ui="f:${i}" class="${f === String(i) ? 'on' : ''}"><span>${i + 1}.</span><span>${s}</span><b>${n(i)}</b></button>`).join('')}</div>
+  <label class="stsel">Этап<select data-uiset="f" data-f="f">${C.opts(D.stages.map((s, i) => [i, `${i + 1}. ${s} (${n(i)})`]), f, `Все этапы (${all.length})`)}</select></label></div>
+  <div>${l.map((c) => { const t = C.next(c); return `<article class="rec"><h2><a href="#/client/${c.id}">${esc(c.name)}</a></h2><dl><div><dt>Тематика</dt><dd>${esc(c.topic || 'не указана')}</dd></div><div><dt>Город</dt><dd>${esc(c.city || 'не указан')}</dd></div><div><dt>Сумма</dt><dd>${C.money(c.amount)}</dd></div><div><dt>Менеджер</dt><dd>${C.user(c.manager)}</dd></div></dl><div class="st"><b>${D.stages[c.stage]}</b>${t ? `Задача <span class="${C.cls(t)}">${C.due(t)}</span>` : 'Задач нет'}</div></article>`; }).join('') || '<p>На этом этапе клиентов нет.</p>'}</div></div>`;
+}
+function client(c) {
+  const r = (n, v) => `<div><dt>${n}</dt><dd>${esc(v || 'не указано')}</dd></div>`;
+  return `<p class="crumb"><a href="#/board">Вернуться к воронке</a></p><h1>${esc(c.name)}</h1><div class="now"><label>Этап ${c.stage + 1} из 10${C.ui.stage(c)}</label><label>Менеджер${C.ui.manager(c)}</label></div>
+  <div class="doc"><nav class="toc" aria-label="Разделы карточки">${[['a', 'Контакты'], ['b', 'Задачи'], ['c', 'Сведения'], ['d', 'История']].map(([i, n]) => `<button data-jump="${i}">${n}</button>`).join('')}</nav><div>
+  <section id="a"><h2>Контакты</h2>${c.contacts.map((k) => `<div class="per"><b>${esc(k.name)}</b><p>${esc(k.role)}</p>${C.ui.phone(k)}${C.ui.mail(k)}</div>`).join('') || '<p>Контакты не указаны.</p>'}</section>
+  <section id="b"><h2>Задачи</h2>${C.open(c).map((t) => `<div class="job"><label>${C.ui.tick(t)}<span>${esc(t.title)}</span></label><p>Срок: <span class="${C.cls(t)}">${C.due(t)}</span>. Исполнитель: ${C.user(t.who)}</p>${C.ui.items(t)}${C.ui.addItem(t)}</div>`).join('')}${C.ui.newTask(c)}</section>
+  <section id="c"><h2>Сведения</h2><dl class="kv">${r('ИНН', c.inn)}${r('Сумма', c.amount ? C.money(c.amount) : '')}${r('Тематика', c.topic)}${r('Регионы', c.regions)}${r('Пожелания', c.wishes)}${r('Город', c.city)}${r('Адрес', c.address)}${r('Сайт', c.site)}${r('Откуда клиент', c.source)}</dl></section>
+  <section id="d"><h2>История</h2>${C.ui.comment(c, 'Что обсудили с клиентом', 'Записать')}<ul class="log">${c.events.map((e) => `<li><span>${C.when(e)}<br>${esc(C.author(e))}</span><p>${esc(e.text)}</p></li>`).join('')}</ul></section></div></div>`;
+}
+const tasks = () => `<h1>Задачи</h1><div class="find">${C.ui.search('Задача или клиент')}${C.ui.who()}${C.ui.doneBtn()}</div><table class="tb"><thead><tr><th></th><th>Задача</th><th>Срок</th><th>Исполнитель</th><th>Клиент</th></tr></thead><tbody>${C.tasks().map((t) => `<tr><td>${C.ui.tick(t)}</td><td><b>${esc(t.title)}</b>${C.ui.items(t)}</td><td class="d"><span class="${C.cls(t)}">${C.due(t)}</span></td><td class="d">${C.user(t.who)}</td><td class="c"><a href="#/client/${t.client}">${esc(C.client(t.client).name)}</a></td></tr>`).join('')}</tbody></table>`;
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-jump]'); if (b) document.getElementById(b.dataset.jump).scrollIntoView(); });
+C.mount({ screens: { board, client, tasks }, shell: (r, html) => `<header class="top"><div class="w"><b>Тендерный отдел</b><nav aria-label="Разделы">${C.nav(r, [['board', 'Клиенты'], ['tasks', 'Задачи']])}</nav><p>${C.user(D.me)}</p></div></header><main><div class="w">${html}</div></main>` });
+</script></body></html>

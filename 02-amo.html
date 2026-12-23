@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2. Как amoCRM</title>
+<link rel="stylesheet" href="common/base.css">
+<style>
+:root { --accent: #2f6fd0; --navy: #0f2231; --ink: #313942; --soft: #66727d; --line: #dfe4e8; --bg: #f5f6f7; --dlg-r: 4px; }
+body { font: 14px/1.4 "PT Sans", Tahoma, Geneva, sans-serif; color: var(--ink); background: var(--bg); }
+.app { display: flex; min-height: 100vh; }
+.rail { width: 74px; flex: none; background: var(--navy); color: #a9bccb; display: flex; flex-direction: column; padding-top: 10px; position: sticky; top: 0; height: 100vh; }
+.rail a, .rail button { display: grid; justify-items: center; gap: 5px; padding: 11px 2px; font-size: 11.5px; text-align: center; width: 100%; } .rail svg { width: 23px; height: 23px; }
+.rail .on { color: #fff; background: #24435b; box-shadow: inset 3px 0 #57a5f0; } .rail a:hover, .rail button:hover { color: #fff; }
+.rail .m { margin-top: auto; padding-bottom: 14px; }
+main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+/* воронка */
+.top { background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: stretch; min-height: 62px; flex-wrap: wrap; }
+.top h1 { font-size: 15px; font-weight: 700; padding: 0 22px; display: flex; align-items: center; border-right: 1px solid var(--line); }
+.top input { flex: 1 1 220px; border: 0; padding: 12px 20px; background: none; } .top p { padding: 0 18px; align-self: center; color: var(--soft); }
+.top select { border: 0; border-left: 1px solid var(--line); padding: 0 14px; background: #fff; min-height: 46px; } .top .btn, .top .new { align-self: center; margin: 8px 14px; padding: 10px 18px; border-radius: 3px; background: var(--accent); color: #fff; font-weight: 700; } .top .btn { background: #e8edf2; color: var(--ink); }
+.pipe { display: flex; gap: 12px; overflow-x: auto; padding: 18px 20px; flex: 1; align-items: stretch; }
+.col { flex: 0 0 232px; } .col.over { background: #e3ecf5; }
+.col header { text-align: center; padding-bottom: 9px; border-bottom: 3px solid var(--c); min-height: 56px; display: flex; flex-direction: column; justify-content: flex-end; } .col h2 { font-size: 13px; font-weight: 700; } .col header p { color: var(--soft); font-size: 12.5px; }
+.lead { background: #fff; border: 1px solid var(--line); border-radius: 3px; margin-top: 7px; padding: 10px 12px; } .lead:hover { border-color: #a8b9c8; }
+.lead .r { display: flex; justify-content: space-between; gap: 8px; color: var(--soft); font-size: 12px; } .lead h3 a { color: #2b62b4; font-weight: 700; } .lead h3 { margin: 4px 0 7px; }
+.sig { display: inline-flex; gap: 6px; align-items: baseline; } .sig::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4cb05a; flex: none; } .sig.today::before { background: #4c8bf7; } .sig.late { color: #b3261e; } .sig.late::before { background: #e0362c; } .sig.no::before { background: #f3b712; }
+.fast { width: 100%; border: 1px dashed #b4bfc9; border-radius: 3px; padding: 11px; margin-top: 7px; color: var(--soft); text-align: center; } .fast:hover { background: #fff; }
+/* карточка: слева сделка, справа переписка */
+.deal { display: grid; grid-template-columns: 372px minmax(0, 1fr); height: 100vh; }
+.left { background: #fff; border-right: 1px solid var(--line); overflow-y: auto; }
+.cap { background: #1d3b52; color: #fff; padding: 16px 20px 14px; } .cap h1 { font-size: 18px; line-height: 1.3; margin: 8px 0 12px; } .cap .bk { display: inline-flex; gap: 5px; align-items: center; color: #c5d6e4; }
+.cap select { background: #2c5170; border: 0; border-radius: 3px; color: #fff; padding: 9px 10px; width: 100%; font-weight: 700; } .bars { display: flex; gap: 3px; margin-top: 9px; } .bars button { flex: 1; height: 12px; background: linear-gradient(#48677f, #48677f) center/100% 5px no-repeat; } .bars .f { background-image: linear-gradient(var(--c), var(--c)); }
+.tabs { display: flex; border-bottom: 1px solid var(--line); padding: 0 20px; gap: 22px; } .tabs button { padding: 12px 0 10px; color: var(--soft); border-bottom: 3px solid transparent; } .tabs .on { color: var(--ink); border-color: var(--accent); font-weight: 700; }
+.fld { padding: 14px 20px; } .fld div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 6px 0; } .fld dt { color: var(--soft); } .fld select { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: #fff; padding: 2px 0; }
+.man { border-top: 1px solid var(--line); padding: 14px 20px; } .man h3 { color: #2b62b4; font-weight: 700; } .man p { color: var(--soft); margin-bottom: 7px; } .man a { display: block; padding: 2px 0; }
+.talk { display: flex; flex-direction: column; min-width: 0; height: 100vh; background: #e9edf0; }
+.feed { flex: 1; overflow-y: auto; padding: 20px 26px; display: flex; flex-direction: column; gap: 9px; }
+.sys { text-align: center; color: #566370; font-size: 12.5px; padding: 1px 0; } .msg { max-width: min(560px, 86%); background: #fff; border-radius: 3px 12px 12px 12px; padding: 9px 14px; align-self: flex-start; } .msg.me { align-self: flex-end; background: #d5e6fa; border-radius: 12px 3px 12px 12px; } .msg.note { background: #fff4cc; } .msg small { display: block; color: #56616c; font-size: 12px; }
+.date { align-self: center; background: #cfd8df; color: #3b4751; border-radius: 10px; padding: 2px 12px; font-size: 12.5px; }
+.todo { background: #fff; border-top: 1px solid var(--line); padding: 4px 26px; max-height: 38vh; overflow-y: auto; } .job { padding: 10px 0 10px 14px; border-left: 4px solid #4cb05a; margin: 8px 0; } .job.late { border-color: #e0362c; } .job.today { border-color: #4c8bf7; } .job > label { display: flex; gap: 9px; font-weight: 700; } .job .due { color: var(--soft); margin-left: 26px; } .job.late .due { color: #b3261e; } .job .chk { margin: 6px 0 6px 26px; display: flex; flex-wrap: wrap; gap: 5px 18px; } .additem { margin-left: 26px; } .additem input { border: 0; border-bottom: 1px solid var(--line); padding: 3px 0; width: 210px; }
+.write { background: #fff; border-top: 1px solid var(--line); padding: 10px 26px 14px; } .write nav { display: flex; gap: 18px; margin-bottom: 7px; } .write nav button { color: #2b62b4; padding: 3px 0; } .write nav .on { color: var(--ink); font-weight: 700; }
+.write form { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; } .write textarea, .write input, .write select { border: 1px solid #c3ccd4; border-radius: 3px; padding: 8px 10px; background: #fff; } .write textarea, .write input[name=title] { flex: 1 1 220px; width: auto; } .write .btn { background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 3px; font-weight: 700; }
+/* задачи: колонки по сроку */
+.when { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; padding: 18px 20px; } .when h2 { font-weight: 700; font-size: 14px; padding: 9px 12px; background: #e0e5e9; border-radius: 3px; } .when .late h2 { background: #c62d24; color: #fff; } .when .today h2 { background: #2f6fd0; color: #fff; }
+.when article { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 11px 13px; margin-top: 7px; } .when article > label { display: flex; gap: 9px; font-weight: 700; margin-bottom: 4px; } .when article p { color: var(--soft); font-size: 13px; } .when article a { color: #2b62b4; } .when .chk { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+@media (max-width: 860px) {
+  .app { padding-bottom: 60px; } .rail { position: fixed; inset: auto 0 0; width: auto; height: 60px; flex-direction: row; padding: 0; z-index: 5; } .rail a { padding: 8px 2px; } .rail .on { box-shadow: inset 0 3px #57a5f0; } .rail button { display: none; }
+  .top h1 { flex: 1; border: 0; min-height: 50px; padding: 0 14px; } .top p { display: none; } .top input { flex: 1 1 100%; order: 3; border-top: 1px solid var(--line); } .top select { flex: 1; order: 4; border-top: 1px solid var(--line); } .top .btn { order: 5; }
+  .pipe { padding: 12px 10px; } .col { flex-basis: 80vw; } .when { padding: 12px 10px; }
+  .deal { grid-template-columns: minmax(0, 1fr); height: auto; } .left { border: 0; } .talk { height: auto; } .feed { padding: 14px 12px; overflow: visible; } .todo { max-height: none; order: -1; padding: 4px 14px; border: 0; } .write { padding: 10px 12px; } .write input, .write select { flex: 1 1 100%; width: 100%; }
+}
+</style></head><body>
+<script src="common/data.js"></script><script src="common/core.js"></script>
+<script>
+const C = CRM, { esc, D } = C;
+const COL = ['#99ccff', '#7fd3e6', '#7ddcb4', '#c8e06a', '#ffe066', '#ffc266', '#ffa37a', '#f79ac0', '#c5a3f5', '#87d86f'];
+const sig = (c) => { const n = C.next(c); return n ? `<span class="sig ${C.cls(n)}">${C.due(n)}</span>` : '<span class="sig no">нет задач</span>'; };
+function board() {
+  const all = C.clients();
+  return `<header class="top"><h1>Воронка</h1>${C.ui.search('Поиск и фильтр')}<p>${C.plural(all.length, 'клиент', 'клиента', 'клиентов')}: ${C.money(C.sum(all))}</p>${C.ui.mgr()}<button class="new" data-new>+ Клиент</button></header>
+  <div class="pipe" data-keep="b">${D.stages.map((s, i) => { const l = all.filter((c) => c.stage === i); return `<section class="col" data-col="${i}" style="--c:${COL[i]}"><header><h2>${s}</h2><p>${C.plural(l.length, 'клиент', 'клиента', 'клиентов')}: ${C.money(C.sum(l))}</p></header>${i ? '' : '<button class="fast" data-new>Быстрое добавление</button>'}${l.map((c) => `<article class="lead" draggable="true" data-card="${c.id}"><div class="r"><span>${esc(c.contacts[0]?.name || 'Без контакта')}</span><span class="nb">${c.events[0].ago ? C.dm(-c.events[0].ago) : c.events[0].time}</span></div><h3><a href="#/client/${c.id}">${esc(c.name)}</a></h3><div class="r"><span class="nb">${C.money(c.amount)}</span>${sig(c)}</div></article>`).join('')}</section>`; }).join('')}</div>`;
+}
+function client(c) {
+  const tab = C.S.ui.tab || 'main', w = C.S.ui.write || 'c'; const f = (n, v) => (v ? `<div><dt>${n}</dt><dd>${esc(v)}</dd></div>` : ''); let d = null;
+  const feed = [...c.events].reverse().map((e) => {
+    const g = e.ago === 0 ? 'Сегодня' : e.ago === 1 ? 'Вчера' : C.dm(-e.ago); const m = g === d ? '' : `<span class="date">${g}</span>`; d = g;
+    if (['in', 'out', 'call', 'comment'].includes(e.kind)) return `${m}<div class="msg ${e.kind === 'in' ? '' : 'me'} ${e.kind === 'comment' ? 'note' : ''}"><small>${esc(C.author(e))}, ${e.time}${e.kind === 'comment' ? ', заметка для своих' : e.kind === 'call' ? ', звонок' : ''}</small>${esc(e.text)}</div>`;
+    return `${m}<p class="sys">${e.time} ${esc(C.author(e))}. ${esc(e.text)}</p>`; }).join('');
+  return `<div class="deal" style="--c:${COL[c.stage]}"><aside class="left" data-keep="l${c.id}"><div class="cap"><a class="bk" href="#/board">${C.icon('back')} К воронке</a><h1>${esc(c.name)}</h1>${C.ui.stage(c)}<div class="bars">${D.stages.map((s, i) => `<button data-setstage="${c.id}:${i}" title="${s}" aria-label="${s}" class="${i <= c.stage ? 'f' : ''}"></button>`).join('')}</div></div>
+    <div class="tabs"><button data-ui="tab:main" class="${tab === 'main' ? 'on' : ''}">Основное</button><button data-ui="tab:more" class="${tab === 'more' ? 'on' : ''}">Реквизиты</button></div>
+    <dl class="fld"><div><dt>Менеджер</dt><dd>${C.ui.manager(c)}</dd></div>${f('Сумма', c.amount ? C.money(c.amount) : '')}
+    <span ${tab === 'main' ? '' : 'hidden'}>${f('Тематика', c.topic)}${f('Регионы', c.regions)}${f('Пожелания', c.wishes)}${f('Источник', c.source)}</span><span ${tab === 'more' ? '' : 'hidden'}>${f('ИНН', c.inn)}${f('Город', c.city)}${f('Адрес', c.address)}${f('Сайт', c.site)}</span></dl>
+    ${c.contacts.map((k) => `<div class="man"><h3>${esc(k.name)}</h3><p>${esc(k.role)}</p>${C.ui.phone(k)}${C.ui.mail(k)}</div>`).join('')}</aside>
+  <section class="talk"><div class="feed" id="feed" data-client="${c.id}">${feed}</div>
+    <div class="todo" data-keep="t${c.id}">${C.open(c).map((t) => `<div class="job ${C.cls(t)}"><label>${C.ui.tick(t)}<span>${esc(t.title)}</span></label><p class="due">${C.due(t)}, ${C.user(t.who)}</p>${C.ui.items(t)}${C.ui.addItem(t)}</div>`).join('')}</div>
+    <div class="write"><nav><button data-ui="write:c" class="${w === 'c' ? 'on' : ''}">Комментарий</button><button data-ui="write:t" class="${w === 't' ? 'on' : ''}">Дело с датой</button></nav>${w === 'c' ? C.ui.comment(c, 'Напишите, что обсудили') : C.ui.newTask(c, 'Поставить')}</div></section></div>`;
+}
+const tasks = () => `<header class="top"><h1>Задачи</h1>${C.ui.search('Поиск по задачам и клиентам')}${C.ui.who()}${C.ui.doneBtn()}</header><div class="when">${C.groups(C.tasks()).map(([k, n, l]) => `<section class="${k}"><h2>${n}: ${l.length}</h2>${l.map((t) => `<article><label>${C.ui.tick(t)}<span>${esc(t.title)}</span></label><p>${C.due(t)}, ${C.user(t.who)}</p><p><a href="#/client/${t.client}">${esc(C.client(t.client).name)}</a></p>${C.ui.items(t)}</article>`).join('')}</section>`).join('') || '<p>Задач нет. Новая задача ставится в карточке клиента.</p>'}</div>`;
+C.mount({ screens: { board, client, tasks }, after: () => { const f = document.querySelector('#feed'); if (f) f.scrollTop = f.scrollHeight; },
+  shell: (r, html) => `<div class="app"><nav class="rail" aria-label="Разделы">${C.nav(r, [['board', 'Клиенты', 'board'], ['tasks', 'Задачи', 'tasks']])}<button data-stub>${C.icon('mail')}<span>Почта</span></button><button data-stub>${C.icon('chart')}<span>Аналитика</span></button><button class="m" data-stub>${C.icon('user')}<span>${C.short(D.me)}</span></button></nav><main>${html}</main></div>` });
+</script></body></html>

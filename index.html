@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>10 вариантов дизайна CRM</title>
+<link rel="stylesheet" href="common/base.css">
+<style>
+:root { --accent: #ffd23f; }
+body { font: 14px/1.35 "Segoe UI", system-ui, sans-serif; background: #23272e; color: #f2f4f7; height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.bar { padding: 8px 12px; display: grid; gap: 6px; }
+.tabs { display: flex; gap: 4px; overflow-x: auto; }
+.tabs button { padding: 6px 11px; border-radius: 7px; white-space: nowrap; background: #343a44; } .tabs button:hover { background: #454d5a; } .tabs .on { background: var(--accent); color: #1c1f24; font-weight: 600; } .tabs button:disabled { opacity: .45; cursor: default; }
+.info { display: flex; align-items: center; gap: 6px 16px; } .info p { flex: 1; min-width: 0; } .size { display: flex; gap: 4px; } .size button { padding: 4px 10px; border-radius: 7px; background: #343a44; } .size .on { background: #f2f4f7; color: #1c1f24; }
+.stage { flex: 1; min-height: 0; display: flex; justify-content: center; } iframe { width: 100%; height: 100%; border: 0; background: #fff; } .phone iframe { width: 375px; max-width: 100%; }
+@media (max-width: 760px) { .size { display: none; } }
+</style></head><body>
+<header class="bar"><nav class="tabs" aria-label="Варианты"></nav><div class="info"><p></p><div class="size"><button data-w="" class="on">Компьютер</button><button data-w="phone">Телефон</button></div></div></header>
+<div class="stage"><iframe title="Макет CRM"></iframe></div>
+<script>
+const V = [
+  ['01-bitrix', 'Битрикс24', 'Тем, кто уже работал в Битрикс24: всё на привычных местах.'],
+  ['02-amo', 'amoCRM', 'Тем, кто ведёт клиента перепиской и звонками.'],
+  ['03-trello', 'Trello', 'Небольшой команде, которой нужно начать без обучения.'],
+  ['04-notion', 'Notion', 'Тем, кто много читает и пишет по клиенту и устал от пёстрых экранов.'],
+  ['05-linear', 'Linear', 'Опытным менеджерам, которые работают с клавиатуры.'],
+  ['06-table', 'Таблица', 'Тем, кто живёт в Excel и сравнивает много клиентов сразу.'],
+  ['07-strict', 'Строгий деловой', 'Тем, кому важны крупный текст и порядок, как на госпортале.'],
+  ['08-warm', 'Тёплый', 'Новичкам и тем, кто не любит «серьёзные» программы.'],
+  ['09-myday', 'Мой день', 'Менеджеру, который утром хочет сразу видеть, кому звонить.'],
+  ['10-deadline', 'Срок впереди', 'Тендерному отделу: вся воронка на одном экране, а горящий срок виден раньше названия.'],
+];
+const READY = 10;
+const $ = (s) => document.querySelector(s); let hash = '#/', cur = 0;
+$('.tabs').innerHTML = V.map((v, i) => `<button data-i="${i}" ${i < READY ? '' : 'disabled title="Готовится"'}>${i + 1}. ${v[1]}</button>`).join('');
+function show(i, start) {
+  cur = i; document.querySelectorAll('.tabs button').forEach((b, j) => b.classList.toggle('on', j === i));
+  $('.info p').textContent = 'Кому подойдёт: ' + V[i][2];
+  // Первый показ открывает главный экран варианта, при переключении остаётся тот же экран: так проще сравнивать.
+  $('iframe').src = V[i][0] + '.html' + (start || hash === '#/today' || (i === 8 && hash === '#/board') ? '' : hash);
+  try { history.replaceState(null, '', '#' + (i + 1)); } catch { /* в открытом с диска файле адрес может не меняться */ }
+}
+addEventListener('message', (e) => { if (e.source === $('iframe').contentWindow && typeof e.data?.crm === 'string') hash = e.data.crm; });
+$('.tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) show(Number(b.dataset.i)); };
+$('.size').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('.size button').forEach((x) => x.classList.toggle('on', x === b)); $('.stage').className = 'stage ' + b.dataset.w; };
+const n = Number(location.hash.slice(1)); show(n >= 1 && n <= READY ? n - 1 : 0, true);
+</script></body></html>
